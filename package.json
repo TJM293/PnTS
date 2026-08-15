@@ -1,0 +1,56 @@
+{
+  "name": "pngtuber-studio",
+  "version": "4.0.2",
+  "description": "Modern PNGTuber desktop studio",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8"
+  },
+  "devDependencies": {
+    "electron": "31.7.7",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.pngtuberstudio.app",
+    "productName": "PNGTuber Studio",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/PNGTuber_Studio.ico"
+    },
+    "portable": {
+      "artifactName": "PNGTuber-Studio-${version}-Windows-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PNGTuber Studio",
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "PNGTuber-Studio-${version}-Setup-${arch}.${ext}"
+    }
+  }
+}

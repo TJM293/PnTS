@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PNGTuber Studio</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+<header class="topbar">
+  <div class="brand"><span class="brand-dot"></span><b>PNGTuber</b><span class="muted">Studio</span></div>
+  <div class="top-actions">
+    <button id="addBtn" class="btn btn-primary">＋ Персонаж</button>
+    <button id="panelBtn" class="btn btn-soft">☰ Панель</button>
+  </div>
+</header>
+
+<main id="stage">
+  <div class="canvas" id="canvas">
+    <img id="avatar" class="avatar" draggable="false">
+    <div id="floatingPanel" class="floating-panel">
+      <div class="dragbar" id="dragbar"><span>Управление</span><span class="muted">перетащите</span></div>
+      <label class="section-title">🎙 Микрофон</label>
+      <select id="mic" class="form-select"><option value="">Системный микрофон</option></select>
+      <div class="meter"><div id="meterFill"></div></div>
+      <div class="meter-label"><span id="level">0%</span><span id="speech">Молчит</span></div>
+      <label class="section-title mt-2">Порог речи <span id="thresholdText">35%</span></label>
+      <input id="threshold" type="range" class="form-range" min="1" max="100" value="35">
+      <label class="section-title mt-2">Персонаж</label>
+      <div class="emotion-grid" id="emotions"></div>
+      <div class="small-controls">
+        <label>Размер <input id="scale" type="range" min="50" max="160" value="100"></label>
+        <button id="hidePanel" class="btn btn-soft btn-sm">Скрыть</button>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<div id="addModal" class="modal-overlay hidden">
+  <div class="studio-modal">
+    <div class="modal-header">
+      <div><h5 class="modal-title">Добавить персонажа</h5><div class="muted">4 состояния одного персонажа</div></div>
+      <button id="closeModal" class="close-x">×</button>
+    </div>
+    <div class="modal-body">
+      <input id="charName" class="form-control form-control-lg mb-3" placeholder="Название персонажа">
+      <div id="dropzone" class="dropzone">
+        <div class="drop-icon">＋</div><b>Выберите 4 PNG</b><span>или перетащите файлы сюда</span>
+        <button id="choose" class="btn btn-primary mt-2">Выбрать PNG</button>
+      </div>
+      <div class="slots mt-3" id="slots"></div>
+      <div class="muted mt-2">Перетаскивайте карточки между слотами, чтобы исправить порядок.</div>
+    </div>
+    <div class="modal-footer">
+      <button id="cancelModal" class="btn btn-soft">Отмена</button>
+      <button id="saveChar" class="btn btn-primary" disabled>Добавить персонажа</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="studio-toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>
